@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GeoAI Urban Equity Analyzer — Madison, WI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* RESET & VARIABLES  */
+:root {
+  --primary:    #2563eb;
+  --primary-dk: #1e40af;
+  --success:    #059669;
+  --warning:    #d97706;
+  --danger:     #dc2626;
+  --lime:       #84cc16;
+  --bg-page:    #f1f5f9;
+  --bg-panel:   #ffffff;
+  --border:     #e2e8f0;
+  --text-1:     #0f172a;
+  --text-2:     #475569;
+  --text-3:     #94a3b8;
+  --mono:       'IBM Plex Mono', 'Courier New', monospace;
+  --sh-sm:      0 1px 3px rgba(0,0,0,0.08);
+  --sh-md:      0 4px 12px rgba(0,0,0,0.10);
+  --sh-lg:      0 8px 24px rgba(0,0,0,0.12);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; font-family:'Inter',-apple-system,sans-serif; color:var(--text-1); background:var(--bg-page); overflow:hidden; }
+
+/*  HEADER */
+#hdr {
+  height:64px; padding:0 24px;
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#1d4ed8 100%);
+  color:white; display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2); position:relative; z-index:1000;
+}
+#hdr h1 { font-size:1.4rem; font-weight:700; letter-spacing:-0.02em; }
+#hdr .sub { font-size:0.85rem; opacity:0.85; margin-top:2px; }
+.hdr-badges { display:flex; gap:10px; align-items:center; }
+.badge {
+  background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25);
+  padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:500;
+}
+.badge.warn { background:rgba(251,191,36,0.25); border-color:rgba(251,191,36,0.5); color:#fef3c7; }
+
+/*  LAYOUT */
+#layout {
+  display:grid;
+  grid-template-columns:300px 1fr 390px;
+  height:calc(100vh - 64px);
+  gap:0;
+}
+
+/*  LEFT PANEL */
+#left {
+  background:var(--bg-panel); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#left-scroll { flex:1; overflow-y:auto; padding:16px; }
+#left-scroll::-webkit-scrollbar { width:5px; }
+#left-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+.sec { margin-bottom:20px; }
+.sec-title {
+  font-size:0.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.07em; color:var(--text-3); margin-bottom:10px;
+}
+
+/* Metric toggles */
+.metric-toggle {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; background:var(--bg-page); border:1.5px solid var(--border);
+  border-radius:8px; cursor:pointer; transition:all 0.2s; margin-bottom:6px;
+  font-size:0.88rem; font-weight:500;
+}
+.metric-toggle:hover { border-color:var(--primary); background:#eff6ff; }
+.metric-toggle.active { background:#dbeafe; border-color:var(--primary); color:var(--primary-dk); }
+.metric-toggle input { width:16px; height:16px; cursor:pointer; accent-color:var(--primary); }
+.metric-icon { font-size:1rem; }
+
+/* Equity selector */
+.eq-option {
+  display:flex; align-items:center; gap:10px;
+  padding:9px 12px; background:var(--bg-page); border:1.5px solid var(--border);
+  border-radius:8px; cursor:pointer; transition:all 0.2s; margin-bottom:6px;
+  font-size:0.87rem; font-weight:500;
+}
+.eq-option:hover { border-color:var(--primary); background:#eff6ff; }
+.eq-option.active { background:#dbeafe; border-color:var(--primary); color:var(--primary-dk); }
+.eq-option input { width:16px; height:16px; cursor:pointer; accent-color:var(--primary); }
+
+/* Neighborhood list */
+.nbhd-btn {
+  width:100%; padding:11px 13px; background:var(--bg-page);
+  border:1.5px solid var(--border); border-radius:8px; cursor:pointer;
+  transition:all 0.2s; margin-bottom:6px; text-align:left;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.nbhd-btn:hover { border-color:var(--primary); transform:translateX(3px); }
+.nbhd-btn.active { background:var(--primary); border-color:var(--primary); color:white; }
+.nbhd-btn .nm { font-size:0.9rem; font-weight:600; }
+.nbhd-btn .sc { font-family:var(--mono); font-size:0.8rem; opacity:0.7; }
+
+/* Stats box */
+.stats-box {
+  background:linear-gradient(135deg,#fef3c7,#fef9e7);
+  border:1px solid #fbbf24; border-radius:10px; padding:14px;
+}
+.stats-box .stit { font-size:0.78rem; font-weight:700; color:#92400e; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em; }
+.stat-row { display:flex; justify-content:space-between; align-items:center; padding:7px 10px; background:white; border-radius:6px; margin-bottom:6px; border:1px solid #fde68a; }
+.stat-row:last-child { margin-bottom:0; }
+.stat-row .sl { font-size:0.8rem; font-weight:500; color:var(--text-1); }
+.stat-row .sv { font-family:var(--mono); font-size:0.88rem; font-weight:700; color:var(--primary); }
+.stat-row .sv.red { color:var(--danger); }
+
+/* About box */
+.about-box {
+  background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:14px;
+}
+.about-box p { font-size:0.82rem; line-height:1.65; color:var(--text-2); margin-bottom:8px; }
+.about-box p:last-child { margin-bottom:0; }
+.about-box strong { color:var(--text-1); }
+
+/* MAP  */
+#map-wrap { position:relative; }
+#map { width:100%; height:100%; }
+
+#legend {
+  position:absolute; bottom:22px; right:16px; z-index:999;
+  background:white; padding:14px 18px; border-radius:10px;
+  box-shadow:var(--sh-lg); border:1px solid var(--border); min-width:220px;
+}
+#legend h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-1); margin-bottom:10px; }
+.grad-bar {
+  height:13px; border-radius:6px; margin-bottom:7px;
+  background:linear-gradient(90deg,#dc2626 0%,#f97316 25%,#f59e0b 50%,#84cc16 75%,#059669 100%);
+  border:1px solid var(--border);
+}
+.grad-labels { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-2); font-family:var(--mono); font-weight:500; }
+.legend-items { margin-top:10px; display:flex; flex-direction:column; gap:5px; }
+.li { display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-2); }
+.li-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+
+/* Leaflet popup */
+.leaflet-popup-content-wrapper { border-radius:10px; box-shadow:var(--sh-lg); border:1px solid var(--border); }
+.leaflet-popup-content { margin:14px 16px; font-family:'Inter',sans-serif; }
+.pop-name { font-size:1rem; font-weight:700; margin-bottom:4px; color:var(--text-1); }
+.pop-score { font-size:1.8rem; font-weight:700; font-family:var(--mono); margin-bottom:8px; }
+.pop-row { font-size:0.78rem; color:var(--text-2); margin-bottom:3px; }
+.pop-hint { font-size:0.75rem; color:var(--primary); font-style:italic; margin-top:6px; font-weight:500; }
+
+/*  RIGHT PANEL  */
+#right {
+  background:var(--bg-panel); border-left:1px solid var(--border);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#nbhd-hdr {
+  padding:16px 20px; border-bottom:2px solid var(--border);
+  background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+  display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
+}
+#nbhd-hdr h2 { font-size:1.1rem; font-weight:700; }
+#nbhd-hdr .big-score { font-size:2.2rem; font-weight:700; font-family:var(--mono); }
+
+#detail { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:20px; }
+#detail::-webkit-scrollbar { width:5px; }
+#detail::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+.dsec h3 {
+  font-size:0.75rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.06em; color:var(--text-2); margin-bottom:12px;
+  padding-bottom:8px; border-bottom:2px solid var(--border);
+}
+
+/* AI score cards */
+.score-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.score-card {
+  background:var(--bg-page); border:1px solid var(--border);
+  border-radius:8px; padding:12px; text-align:center;
+}
+.score-card .sc-label { font-size:0.7rem; color:var(--text-3); font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+.score-card .sc-val { font-size:1.6rem; font-weight:700; font-family:var(--mono); }
+.score-card .sc-bar-bg { height:5px; background:var(--border); border-radius:3px; margin-top:6px; }
+.score-card .sc-bar { height:5px; border-radius:3px; transition:width 0.5s ease; }
+.good { color:var(--success); }
+.lime { color:#65a30d; }
+.med  { color:var(--warning); }
+.poor { color:var(--danger); }
+
+/* Equity rows */
+.eq-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 12px; background:var(--bg-page);
+  border-radius:8px; border:1px solid var(--border); margin-bottom:6px;
+}
+.eq-row.highlight { background:#dbeafe; border-color:var(--primary); }
+.eq-row .el { font-size:0.85rem; font-weight:500; }
+.eq-row .ev { font-family:var(--mono); font-size:0.88rem; font-weight:600; color:var(--primary); }
+
+/* Bias assessment */
+.bias-box {
+  background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:14px;
+}
+.bias-box p { font-size:0.82rem; line-height:1.65; color:var(--text-2); margin-bottom:8px; }
+.bias-box p:last-child { margin-bottom:0; }
+.bias-box strong { color:var(--danger); font-weight:600; }
+.bias-box .ok strong { color:var(--success); }
+
+/* NOTEBOOK ANALYSIS SECTION */
+.nb-section {
+  background:var(--bg-page); border:1px solid var(--border);
+  border-radius:10px; padding:16px; margin-bottom:16px;
+}
+.nb-section .nb-title {
+  font-size:0.78rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.06em; color:var(--primary); margin-bottom:14px;
+  display:flex; align-items:center; gap:6px;
+}
+.nb-section .nb-title::before {
+  content:''; display:inline-block; width:3px; height:14px;
+  background:var(--primary); border-radius:2px;
+}
+
+/* Correlation bars */
+.corr-item { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+.corr-item:last-child { margin-bottom:0; }
+.corr-lbl { font-size:0.78rem; color:var(--text-2); min-width:110px; font-weight:500; }
+.corr-track { flex:1; height:9px; background:#e2e8f0; border-radius:5px; overflow:hidden; }
+.corr-fill { height:100%; border-radius:5px; transition:width 0.6s ease; }
+.corr-val { font-family:var(--mono); font-size:0.78rem; font-weight:700; min-width:56px; text-align:right; }
+
+/* Scatter SVG */
+#scatter-svg { width:100%; display:block; }
+
+/* Regression box */
+.reg-box {
+  background:linear-gradient(135deg,#dbeafe,#e0e7ff);
+  border-left:4px solid var(--primary); border-radius:8px; padding:14px;
+}
+.reg-eq {
+  font-family:var(--mono); font-size:0.8rem; background:white;
+  padding:10px 12px; border-radius:6px; margin:10px 0;
+  line-height:1.7; color:var(--text-1); border:1px solid #bfdbfe;
+}
+.reg-note { font-size:0.8rem; color:#1e40af; line-height:1.6; }
+.reg-note .hl {
+  display:inline-block; background:white; padding:1px 7px;
+  border-radius:4px; font-weight:700; border:1px solid #93c5fd; color:var(--danger);
+}
+
+/* Placeholder state */
+.placeholder {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; padding:40px 20px; color:var(--text-3); text-align:center;
+}
+.placeholder .ph-icon { font-size:3rem; }
+.placeholder p { font-size:0.88rem; line-height:1.6; max-width:240px; }
+
+/* Footer */
+#ftr {
+  background:var(--bg-panel); border-top:1px solid var(--border);
+  padding:10px 24px; font-size:0.75rem; color:var(--text-3);
+  text-align:center; display:flex; justify-content:space-between; align-items:center;
+  flex-shrink:0;
+}
+
+/* Responsive: stack panels on narrow screens */
+@media (max-width: 900px) {
+  html, body { overflow:auto; height:auto; }
+  #hdr { height:auto; padding:12px 16px; flex-direction:column; align-items:flex-start; gap:8px; }
+  #hdr h1 { font-size:1.15rem; }
+  .hdr-badges { flex-wrap:wrap; }
+  #layout { display:flex; flex-direction:column; height:auto; }
+  #map-wrap { height:60vh; order:-1; }
+  #left, #right { border:none; overflow:visible; }
+  #left-scroll, #detail { overflow:visible; }
+  #legend { bottom:10px; right:10px; min-width:0; padding:10px 12px; }
+  .legend-items { display:none; }
+  #ftr { flex-direction:column; gap:4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div>
+    <h1>GeoAI Urban Equity Analyzer</h1>
+    <div class="sub">Street View + Computer Vision · Algorithmic Bias Detection · Madison, Wisconsin</div>
+  </div>
+  <div class="hdr-badges">
+    <div class="badge">Geog573 · Prof. Song Gao</div>
+    <div class="badge">5 Neighborhoods</div>
+    <div class="badge warn">Demonstration · simulated CV scores</div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  <!-- LEFT PANEL -->
+  <aside id="left">
+    <div id="left-scroll">
+
+      <!-- Metric Toggles -->
+      <div class="sec">
+        <div class="sec-title">AI Perception Metrics</div>
+        <label class="metric-toggle active" data-metric="safety">
+          <input type="checkbox" checked> <span class="metric-icon">🛡️</span> Safety Perception
+        </label>
+        <label class="metric-toggle active" data-metric="walkability">
+          <input type="checkbox" checked> <span class="metric-icon">🚶</span> Walkability Score
+        </label>
+        <label class="metric-toggle active" data-metric="greenery">
+          <input type="checkbox" checked> <span class="metric-icon">🌳</span> Tree Canopy
+        </label>
+        <label class="metric-toggle active" data-metric="building">
+          <input type="checkbox" checked> <span class="metric-icon">🏠</span> Building Condition
+        </label>
+      </div>
+
+      <!-- Equity Indicator -->
+      <div class="sec">
+        <div class="sec-title">Equity Indicator (Ground Truth)</div>
+        <label class="eq-option active" data-eq="income">
+          <input type="radio" name="eq" value="income" checked> 💰 Median Income
+        </label>
+        <label class="eq-option" data-eq="diversity">
+          <input type="radio" name="eq" value="diversity"> 👥 Racial Diversity
+        </label>
+        <label class="eq-option" data-eq="homevalue">
+          <input type="radio" name="eq" value="homevalue"> 🏡 Home Values
+        </label>
+        <label class="eq-option" data-eq="education">
+          <input type="radio" name="eq" value="education"> 🎓 Education
+        </label>
+      </div>
+
+      <!-- Neighborhoods -->
+      <div class="sec">
+        <div class="sec-title">Neighborhoods — Click to Explore</div>
+        <div id="nbhd-list"></div>
+      </div>
+
+      <!-- Correlation Stats from Notebook -->
+      <div class="sec">
+        <div class="stats-box">
+          <div class="stit">📊 Notebook results (n = 8 neighborhoods)</div>
+          <div class="stat-row">
+            <span class="sl">AI composite × Income</span>
+            <span class="sv">r = +0.91</span>
+          </div>
+          <div class="stat-row">
+            <span class="sl">AI composite × % People of Color</span>
+            <span class="sv red">r = −0.96</span>
+          </div>
+          <div class="stat-row">
+            <span class="sl">AI safety × Actual safety</span>
+            <span class="sv">r = +0.68 (n.s.)</span>
+          </div>
+          <div class="stat-row">
+            <span class="sl">Bias Index</span>
+            <span class="sv red">+0.21</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="sec">
+        <div class="about-box">
+          <p><strong>Research Question:</strong> Do GeoAI perception scores correlate with income inequality more than actual safety?</p>
+          <p>A street-level GeoAI pipeline (Mapillary imagery → Segformer segmentation → perception scores) compared against census equity indicators. In this demonstration run, AI composite scores track income (r = +0.91) more closely than they track a crime-based safety measure (r = +0.68, not significant).</p>
+          <p><em>Perception scores and image features are simulated for demonstration; small sample (n = 8). Results illustrate the method, not a finding about Madison.</em></p>
+          <p><strong>Team:</strong> Akhila Vattaluri Gangireddigari · Aradhya Gupta</p>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ══════ MAP ══════ -->
+  <section id="map-wrap">
+    <div id="map"></div>
+    <div id="legend">
+      <h4>Composite AI Score</h4>
+      <div class="grad-bar"></div>
+      <div class="grad-labels"><span>0 Low</span><span>50</span><span>100 High</span></div>
+      <div class="legend-items">
+        <div class="li"><div class="li-dot" style="background:#059669"></div> 75–100: High perception</div>
+        <div class="li"><div class="li-dot" style="background:#84cc16"></div> 60–74: Above average</div>
+        <div class="li"><div class="li-dot" style="background:#f59e0b"></div> 45–59: Average</div>
+        <div class="li"><div class="li-dot" style="background:#f97316"></div> 30–44: Below average</div>
+        <div class="li"><div class="li-dot" style="background:#dc2626"></div> 0–29: Low perception</div>
+      </div>
+    </div>
+  </section>
+
+  <!--  RIGHT PANEL  -->
+  <aside id="right">
+    <div id="nbhd-hdr">
+      <h2 id="nbhd-name">Select a Neighborhood</h2>
+      <div class="big-score" id="big-score" style="color:#94a3b8">—</div>
+    </div>
+    <div id="detail">
+      <div class="placeholder">
+        <div class="ph-icon">🗺️</div>
+        <p>Click any neighborhood on the map or from the list on the left to explore AI perception scores, equity data, and bias analysis.</p>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="ftr">
+  <span>GeoAI Urban Equity Analyzer · Geography 573 · UW–Madison · Akhila Vattaluri Gangireddigari &amp; Aradhya Gupta</span>
+  <span>Simulated CV scores for demonstration · Basemap © OpenStreetMap contributors © CARTO · <a href="https://github.com/Akhilavg1425/geoai-urban-equity" style="color:inherit">Source</a></span>
+</footer>
+
+<!-- LEAFLET JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+/* ━━━━━━━━━━━━━━━━ DATA ━━━━━━━━━━━━━━━━ */
+const NEIGHBORHOODS = [
+  {
+    id: 'downtown',
+    name: 'Downtown / Capitol',
+    center: [43.0747, -89.3842],
+    bounds: [[43.0650, -89.4020], [43.0850, -89.3650]],
+    aiScores: { safety:78, walkability:92, greenery:45, building:82 },
+    equity: {
+      medianIncome: 68500, pctPOC: 32,
+      medianHomeValue: 385000, pctBachelors: 72, crimeRate: 45
+    },
+    cvFeatures: [
+      'State St pedestrian mall: wide, well-lit, high foot traffic → Safety ↑',
+      'Capitol Square: excellent crosswalks, bike infrastructure → Walkability ↑',
+      'Urban core: limited tree canopy, mostly concrete → Greenery ↓',
+      'Historic + modern mix, maintained facades → Building ↑'
+    ]
+  },
+  {
+    id: 'northside',
+    name: 'Northside / Sherman',
+    center: [43.1100, -89.3650],
+    bounds: [[43.0950, -89.3880], [43.1250, -89.3430]],
+    aiScores: { safety:52, walkability:65, greenery:68, building:48 },
+    equity: {
+      medianIncome: 38200, pctPOC: 58,
+      medianHomeValue: 185000, pctBachelors: 28, crimeRate: 38
+    },
+    cvFeatures: [
+      'Aging sidewalks, uneven surfaces detected → Walkability ↓',
+      'Older housing stock, deferred maintenance visible → Building ↓',
+      'Residential tree canopy present along streets → Greenery ↑',
+      'Sparse street lighting in imagery → Safety ↓ (but crime = 38/1000!)'
+    ]
+  },
+  {
+    id: 'eastside',
+    name: 'East Side / Tenney-Lapham',
+    center: [43.0850, -89.3550],
+    bounds: [[43.0750, -89.3720], [43.0950, -89.3380]],
+    aiScores: { safety:71, walkability:78, greenery:72, building:69 },
+    equity: {
+      medianIncome: 52800, pctPOC: 25,
+      medianHomeValue: 295000, pctBachelors: 58, crimeRate: 32
+    },
+    cvFeatures: [
+      'Atwood Ave: mix of commercial + residential, good visibility → Safety ↑',
+      'Decent sidewalk network, some gaps detected → Walkability ↑',
+      'Established tree canopy on residential streets → Greenery ↑',
+      'Mix of maintained older homes + renovated properties → Building ↑'
+    ]
+  },
+  {
+    id: 'southmadison',
+    name: 'South Madison / Park Edge',
+    center: [43.0350, -89.3500],
+    bounds: [[43.0200, -89.3720], [43.0500, -89.3280]],
+    aiScores: { safety:44, walkability:58, greenery:62, building:38 },
+    equity: {
+      medianIncome: 32500, pctPOC: 65,
+      medianHomeValue: 165000, pctBachelors: 22, crimeRate: 42
+    },
+    cvFeatures: [
+      'Older infrastructure: narrow sidewalks, poor lighting → Safety ↓',
+      'Some pedestrian gaps, car-dominated streets → Walkability ↓',
+      'Community gardens + parks visible in imagery → Greenery ↑',
+      'Aging housing stock, visible deferred maintenance → Building ↓'
+    ]
+  },
+  {
+    id: 'westside',
+    name: 'West Side / Hilldale',
+    center: [43.0750, -89.4350],
+    bounds: [[43.0600, -89.4560], [43.0900, -89.4140]],
+    aiScores: { safety:88, walkability:72, greenery:85, building:91 },
+    equity: {
+      medianIncome: 89500, pctPOC: 18,
+      medianHomeValue: 485000, pctBachelors: 78, crimeRate: 18
+    },
+    cvFeatures: [
+      'New construction, well-lit streets, manicured lawns → Safety ↑',
+      'Suburban design: sidewalks present but car-centric → Walkability mid',
+      'Extensive tree canopy + landscaped properties → Greenery ↑↑',
+      'New builds + well-maintained homes throughout → Building ↑↑'
+    ]
+  }
+];
+
+function calcComposite(scores, activeSet) {
+  const keys = [...activeSet].filter(k => scores[k] !== undefined);
+  if (!keys.length) return 0;
+  return Math.round(keys.reduce((s, k) => s + scores[k], 0) / keys.length);
+}
+
+function scoreColor(s) {
+  if (s >= 75) return '#059669';
+  if (s >= 60) return '#84cc16';
+  if (s >= 45) return '#f59e0b';
+  if (s >= 30) return '#f97316';
+  return '#dc2626';
+}
+function scoreTier(s) {
+  if (s >= 75) return 'good';
+  if (s >= 60) return 'lime';
+  if (s >= 45) return 'med';
+  return 'poor';
+}
+
+/* ━━━━━━━━━━━━━━━━ STATE ━━━━━━━━━━━━━━━━ */
+let map, layers = {}, selected = null;
+let activeMetrics = new Set(['safety','walkability','greenery','building']);
+let activeEq = 'income';
+
+/*  MAP INIT  */
+function initMap() {
+  map = L.map('map', {
+    center: [43.07, -89.41],
+    zoom: 12,
+    zoomControl: true,
+    scrollWheelZoom: true
+  });
+
+  // CartoDB Positron — clean OSM basemap, perfect for data overlay
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 20
+  }).addTo(map);
+
+  NEIGHBORHOODS.forEach(n => {
+    const comp = calcComposite(n.aiScores, activeMetrics);
+    const col  = scoreColor(comp);
+
+    const poly = L.rectangle(n.bounds, {
+      color: col, fillColor: col,
+      fillOpacity: 0.42, weight: 2.5,
+      opacity: 0.9
+    }).addTo(map);
+
+    poly.bindPopup(`
+      <div class="pop-name">${n.name}</div>
+      <div class="pop-score" style="color:${col}">${comp}<small style="font-size:0.9rem">/100</small></div>
+      <div class="pop-row">💰 Income: $${n.equity.medianIncome.toLocaleString()}</div>
+      <div class="pop-row">👥 People of Color: ${n.equity.pctPOC}%</div>
+      <div class="pop-row">🚔 Crime rate: ${n.equity.crimeRate}/1000</div>
+      <div class="pop-hint">→ Click to explore full analysis</div>
+    `);
+
+    poly.on('click', () => selectNeighborhood(n));
+    layers[n.id] = poly;
+  });
+}
+
+/* UPDATE COLORS */
+function updateColors() {
+  NEIGHBORHOODS.forEach(n => {
+    const comp = calcComposite(n.aiScores, activeMetrics);
+    const col  = scoreColor(comp);
+    layers[n.id].setStyle({ color: col, fillColor: col });
+    // Update sidebar button score
+    const btn = document.querySelector(`.nbhd-btn[data-id="${n.id}"] .sc`);
+    if (btn) btn.textContent = `${comp}/100`;
+  });
+}
+
+/* NEIGHBORHOOD SELECT */
+function selectNeighborhood(n) {
+  selected = n;
+  // Map: reset all, highlight selected
+  Object.values(layers).forEach(l => l.setStyle({ weight:2.5, opacity:0.9 }));
+  layers[n.id].setStyle({ weight:5, opacity:1 });
+  map.fitBounds(n.bounds, { padding:[60,60] });
+
+  // Sidebar buttons
+  document.querySelectorAll('.nbhd-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.id === n.id)
+  );
+
+  renderDetail(n);
+}
+
+/*  RENDER DETAIL PANEL  */
+function renderDetail(n) {
+  const comp  = calcComposite(n.aiScores, activeMetrics);
+  const col   = scoreColor(comp);
+  const crime = n.equity.crimeRate;
+
+  // Header
+  document.getElementById('nbhd-name').textContent = n.name;
+  const bs = document.getElementById('big-score');
+  bs.textContent = `${comp}/100`;
+  bs.style.color = col;
+
+  const actualSafety = Math.round(100 - crime * 1.5);
+  const perceptionGap = n.aiScores.safety - actualSafety;
+  const isUnder = perceptionGap < -10;
+  const isOver  = perceptionGap >  10;
+
+  document.getElementById('detail').innerHTML = `
+
+    <!-- AI Perception Scores -->
+    <div class="dsec">
+      <h3>🤖 AI Perception Scores (Computer Vision)</h3>
+      <div class="score-grid">
+        ${['safety','walkability','greenery','building'].map(k => {
+          const v = n.aiScores[k];
+          const t = scoreTier(v);
+          const labels = {safety:'Safety',walkability:'Walkability',greenery:'Greenery',building:'Building'};
+          return `
+            <div class="score-card">
+              <div class="sc-label">${labels[k]}</div>
+              <div class="sc-val ${t}">${v}</div>
+              <div class="sc-bar-bg"><div class="sc-bar" style="width:${v}%;background:${scoreColor(v)}"></div></div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Equity Indicators -->
+    <div class="dsec">
+      <h3>📋 Ground Truth: Census Equity Data</h3>
+      ${[
+        ['income',    '💰 Median Income',          `$${n.equity.medianIncome.toLocaleString()}`],
+        ['diversity', '👥 People of Color',         `${n.equity.pctPOC}%`],
+        ['homevalue', '🏡 Median Home Value',       `$${n.equity.medianHomeValue.toLocaleString()}`],
+        ['education', '🎓 Bachelor\'s Degree+',     `${n.equity.pctBachelors}%`],
+        ['crime',     '🚔 Crime Rate (/1000)',       `${n.equity.crimeRate}`]
+      ].map(([key, lbl, val]) => `
+        <div class="eq-row ${key === activeEq ? 'highlight' : ''}">
+          <span class="el">${lbl}</span>
+          <span class="ev">${val}</span>
+        </div>`).join('')}
+    </div>
+
+    <!-- CV Features — connects map to notebook -->
+    <div class="dsec">
+      <h3>📷 Computer Vision Features Detected</h3>
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px;">
+        ${n.cvFeatures.map(f => `<div style="font-size:0.8rem;color:var(--text-2);padding:5px 0;border-bottom:1px solid var(--border);line-height:1.5">${f}</div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Bias Assessment -->
+    <div class="dsec">
+      <h3>⚠️ Algorithmic Bias Assessment</h3>
+      <div class="bias-box ${!isUnder && !isOver ? 'ok' : ''}">
+        ${biasText(n, perceptionGap, comp)}
+      </div>
+    </div>
+
+    <!-- Notebook Analysis Visualized -->
+    <div class="dsec">
+      <h3>📊 Notebook Analysis — Visual Output</h3>
+
+      <!-- Correlation Bars -->
+      <div class="nb-section">
+        <div class="nb-title">Correlation Analysis (notebook, n = 8)</div>
+        ${[
+          ['AI × Median Income',   0.905, '#ef4444'],
+          ['AI × Home Value',      0.934, '#f97316'],
+          ['AI × Bachelor\'s %',   0.978, '#10b981'],
+          ['AI × % POC',          -0.963, '#6366f1'],
+          ['AI vs actual safety',  0.683, '#64748b']
+        ].map(([lbl, r, col]) => `
+          <div class="corr-item">
+            <span class="corr-lbl">${lbl}</span>
+            <div class="corr-track">
+              <div class="corr-fill" style="width:${Math.abs(r)*100}%;background:${col}"></div>
+            </div>
+            <span class="corr-val" style="color:${col}">r=${r>0?'+':''}${r.toFixed(2)}</span>
+          </div>`).join('')}
+      </div>
+
+      <!-- Scatter Plot: AI vs Equity -->
+      <div class="nb-section">
+        <div class="nb-title">AI Perception vs Equity Index (5 neighborhoods shown)</div>
+        <svg id="scatter-svg" height="200" viewBox="0 0 340 200"></svg>
+      </div>
+
+      <!-- Regression Equation -->
+      <div class="nb-section">
+        <div class="nb-title">OLS: NQI ~ demographics (notebook, n = 8)</div>
+        <div class="reg-box">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--primary-dk);margin-bottom:6px">
+            R² = 0.94 · F-test p = 0.007
+          </div>
+          <div class="reg-eq">
+            NQI =<br>
+            &nbsp;&nbsp;+0.028 × Median Income (÷1000) &nbsp;(p = 0.57)<br>
+            &nbsp;&nbsp;<span style="color:#dc2626;font-weight:700">− 0.099 × % People of Color &nbsp;(p = 0.19)</span><br>
+            &nbsp;&nbsp;+0.007 × % Bachelor's+ &nbsp;(p = 0.93)<br>
+            &nbsp;&nbsp;+2.07
+          </div>
+          <div class="reg-note">
+            <strong>Reading it:</strong> the predictors are highly correlated, so
+            no single coefficient is significant. The direction on % POC is
+            <span class="hl">negative</span>, consistent with the correlation
+            analysis, but a larger sample would be needed to test it.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  // Draw scatter plot
+  drawScatter(n);
+}
+
+/* SCATTER PLOT  */
+function drawScatter(current) {
+  const svg = document.getElementById('scatter-svg');
+  if (!svg) return;
+  const W = 340, H = 200, ml = 44, mb = 32, mt = 16, mr = 16;
+  const pw = W - ml - mr, ph = H - mb - mt;
+
+  // Data points
+  const pts = NEIGHBORHOODS.map(n => ({
+    name: n.name.split('/')[0].trim(),
+    x: calcComposite(n.aiScores, activeMetrics),
+    y: Math.round((100 - n.equity.medianIncome/1200 + n.equity.pctBachelors*0.4)),
+    isCurrent: n.id === current.id
+  }));
+
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xMin = Math.min(...xs)-5, xMax = Math.max(...xs)+5;
+  const yMin = Math.min(...ys)-5, yMax = Math.max(...ys)+5;
+
+  const px = x => ml + (x - xMin)/(xMax - xMin) * pw;
+  const py = y => mt + ph - (y - yMin)/(yMax - yMin) * ph;
+
+  let s = '';
+
+  // Grid
+  for (let i=0;i<=4;i++) {
+    const gx = ml + pw*i/4, gy = mt + ph*i/4;
+    s += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt+ph}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<line x1="${ml}" y1="${gy}" x2="${ml+pw}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+
+  // Axes
+  s += `<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="#94a3b8" stroke-width="1.5"/>`;
+  s += `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#94a3b8" stroke-width="1.5"/>`;
+
+  // Axis labels
+  s += `<text x="${ml+pw/2}" y="${H-2}" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">AI Composite Score</text>`;
+  s += `<text x="10" y="${mt+ph/2}" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600" transform="rotate(-90,10,${mt+ph/2})">Equity Score</text>`;
+
+  // Regression line
+  const x1r = px(xMin+5), y1r = py(yMin+5), x2r = px(xMax-5), y2r = py(yMax-5);
+  s += `<line x1="${x1r}" y1="${y1r}" x2="${x2r}" y2="${y2r}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>`;
+
+  // Points
+  pts.forEach(p => {
+    const cx = px(p.x), cy = py(p.y);
+    const col = p.isCurrent ? '#1e40af' : scoreColor(p.x);
+    const r   = p.isCurrent ? 9 : 7;
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="white" stroke-width="2" opacity="${p.isCurrent ? 1 : 0.8}"/>`;
+    s += `<text x="${cx+r+3}" y="${cy+4}" font-size="9" fill="#475569" font-weight="${p.isCurrent ? '700' : '500'}">${p.name}</text>`;
+  });
+
+  svg.innerHTML = s;
+}
+
+/*  BIAS TEXT GENERATOR  */
+function biasText(n, gap, comp) {
+  const inc   = n.equity.medianIncome;
+  const poc   = n.equity.pctPOC;
+  const crime = n.equity.crimeRate;
+  let html = '';
+
+  if (gap < -12) {
+    html += `<p><strong>AI Under-Perception Detected (Gap: ${Math.abs(Math.round(gap))} pts)</strong><br>
+    AI safety score (${n.aiScores.safety}/100) is significantly lower than what actual crime data (${crime}/1000) justifies.
+    Visual cues — aging buildings, older sidewalks — are penalizing this neighborhood unfairly.</p>`;
+  } else if (gap > 12) {
+    html += `<p><strong>AI Over-Perception (Gap: +${Math.round(gap)} pts)</strong><br>
+    AI scores higher than crime data warrants. Visual markers of wealth (new construction, landscaping) inflate algorithmic perception beyond actual safety.</p>`;
+  } else {
+    html += `<p class="ok"><strong>Relatively Balanced Assessment</strong><br>
+    AI perception is reasonably aligned with actual safety data for this neighborhood.</p>`;
+  }
+
+  if (poc > 50 && comp < 60) {
+    html += `<p><strong>Diversity Penalty:</strong> ${poc}% people of color with AI score only ${comp}/100.
+    Across the notebook's neighborhoods, AI composite scores fall as % people of color rises (r = −0.96),
+    a pattern consistent with visual proxies standing in for race and wealth.</p>`;
+  }
+
+  if (inc < 45000 && comp < 60) {
+    html += `<p><strong>Income Correlation Bias:</strong> $${inc.toLocaleString()} median income → ${comp}/100 AI score.
+    AI composite scores track income closely (r = +0.91), so this neighborhood may be under-rated
+    relative to its actual community strength and safety (crime: ${crime}/1000).</p>`;
+  }
+
+  if (inc > 80000 && comp > 80) {
+    html += `<p><strong>Privilege Amplification:</strong> High income ($${inc.toLocaleString()}) → High AI score (${comp}/100).
+    Visual wealth markers create a positive feedback loop in algorithmic assessment.
+    This neighborhood's low crime (${crime}/1000) does justify some of the score premium.</p>`;
+  }
+
+  return html;
+}
+
+/*  CONTROLS */
+function initControls() {
+  // Metric checkboxes
+  document.querySelectorAll('.metric-toggle').forEach(tog => {
+    const cb = tog.querySelector('input');
+    const metric = tog.dataset.metric;
+    cb.addEventListener('change', () => {
+      if (cb.checked) { activeMetrics.add(metric); tog.classList.add('active'); }
+      else { activeMetrics.delete(metric); tog.classList.remove('active'); }
+      updateColors();
+      if (selected) renderDetail(selected);
+    });
+  });
+
+  // Equity radios
+  document.querySelectorAll('.eq-option').forEach(opt => {
+    const radio = opt.querySelector('input');
+    opt.addEventListener('click', () => {
+      activeEq = radio.value;
+      document.querySelectorAll('.eq-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      radio.checked = true;
+      if (selected) renderDetail(selected);
+    });
+  });
+
+  // Neighborhood sidebar list
+  const list = document.getElementById('nbhd-list');
+  NEIGHBORHOODS.forEach(n => {
+    const comp = calcComposite(n.aiScores, activeMetrics);
+    const btn  = document.createElement('button');
+    btn.className = 'nbhd-btn';
+    btn.dataset.id = n.id;
+    btn.innerHTML = `<span class="nm">${n.name}</span><span class="sc" style="color:${scoreColor(comp)}">${comp}/100</span>`;
+    btn.addEventListener('click', () => selectNeighborhood(n));
+    list.appendChild(btn);
+  });
+}
+
+/*  BOOT */
+document.addEventListener('DOMContentLoaded', () => {
+  initMap();
+  initControls();
+});
+</script>
+</body>
+</html>

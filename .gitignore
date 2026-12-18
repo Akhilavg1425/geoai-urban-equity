@@ -1,0 +1,21 @@
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+
+# Secrets
+.env
+
+# Large or regenerated data
+data/images/
+data/raw/
+
+# Figures the notebook writes to the working directory
+/*.png
+/map_*.html
+/maps/
+
+# OS
+.DS_Store
+Thumbs.db

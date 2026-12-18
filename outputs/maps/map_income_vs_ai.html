@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d7493d9911d280e4dd8e187e76f1fce1 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    <div style="position:fixed; bottom:30px; right:30px; z-index:9999; background:#1e293b;
+            color:white; border-radius:8px; padding:12px; font-size:12px; font-family:sans-serif">
+    <b>Perception Gap Markers</b><br>
+    <span style="color:#fbbf24">●</span> AI Over-estimates (>+12)<br>
+    <span style="color:#34d399">●</span> AI Under-estimates (<-12)<br>
+    <span style="color:#e2e8f0">●</span> Aligned (±12)<br>
+    <hr style="margin:4px 0; border-color:#475569">
+    <small>Background = Income level</small>
+</div>
+    
+            <div class="folium-map" id="map_d7493d9911d280e4dd8e187e76f1fce1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d7493d9911d280e4dd8e187e76f1fce1 = L.map(
+                "map_d7493d9911d280e4dd8e187e76f1fce1",
+                {
+                    center: [43.073, -89.401],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_759e5504a24ec8ca6daaa3077edc60ef = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_759e5504a24ec8ca6daaa3077edc60ef.addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+            var choropleth_2fe04e4fa9b6786b9fac8f2b57fef2aa = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_5f8c3cb523f11cd44857abab4a6be154_styler(feature) {
+            switch(feature.id) {
+                case "0": 
+                    return {"color": "black", "fillColor": "#67a9cf", "fillOpacity": 0.55, "opacity": 0.2, "weight": 1};
+                case "1": case "3": case "7": 
+                    return {"color": "black", "fillColor": "#f6eff7", "fillOpacity": 0.55, "opacity": 0.2, "weight": 1};
+                case "2": case "5": 
+                    return {"color": "black", "fillColor": "#a6bddb", "fillOpacity": 0.55, "opacity": 0.2, "weight": 1};
+                case "4": 
+                    return {"color": "black", "fillColor": "#016c59", "fillOpacity": 0.55, "opacity": 0.2, "weight": 1};
+                default:
+                    return {"color": "black", "fillColor": "#d0d1e6", "fillOpacity": 0.55, "opacity": 0.2, "weight": 1};
+            }
+        }
+
+        function geo_json_5f8c3cb523f11cd44857abab4a6be154_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_5f8c3cb523f11cd44857abab4a6be154 = L.geoJson(null, {
+                onEachFeature: geo_json_5f8c3cb523f11cd44857abab4a6be154_onEachFeature,
+            
+                style: geo_json_5f8c3cb523f11cd44857abab4a6be154_styler,
+            ...{
+}
+        });
+
+        function geo_json_5f8c3cb523f11cd44857abab4a6be154_add (data) {
+            geo_json_5f8c3cb523f11cd44857abab4a6be154
+                .addData(data);
+        }
+            geo_json_5f8c3cb523f11cd44857abab4a6be154_add({"bbox": [-89.46000000000001, 43.01, -89.32499999999999, 43.135], "features": [{"bbox": [-89.40920000000001, 43.0497, -89.3592, 43.0997], "geometry": {"coordinates": [[[-89.40920000000001, 43.0497], [-89.3592, 43.0497], [-89.3592, 43.0997], [-89.40920000000001, 43.0997], [-89.40920000000001, 43.0497]]], "type": "Polygon"}, "id": "0", "properties": {"GEOID": "55025000100", "building": 0.2782699708392398, "car": 0.13082934744060354, "lat": 43.0747, "lng": -89.3842, "median_income": 68500, "n_images": 8, "name": "Downtown/Capitol", "nqi": 0.6778008792319361, "pct_asian": 12, "pct_bachelors_plus": 72, "pct_black": 8, "pct_hispanic": 7, "pct_poc": 32, "pct_white": 68, "sidewalk": 0.12330787351553349, "sky": 0.21560166921689022, "veg": 0.08472589093666168}, "type": "Feature"}, {"bbox": [-89.39, 43.085, -89.33999999999999, 43.135], "geometry": {"coordinates": [[[-89.39, 43.085], [-89.33999999999999, 43.085], [-89.33999999999999, 43.135], [-89.39, 43.135], [-89.39, 43.085]]], "type": "Polygon"}, "id": "1", "properties": {"GEOID": "55025001200", "building": 0.2883557551437827, "car": 0.16945377317764457, "lat": 43.11, "lng": -89.365, "median_income": 38200, "n_images": 6, "name": "Northside/Sherman", "nqi": -2.0882157752839765, "pct_asian": 8, "pct_bachelors_plus": 28, "pct_black": 28, "pct_hispanic": 18, "pct_poc": 58, "pct_white": 42, "sidewalk": 0.049567874997344726, "sky": 0.20744834657849442, "veg": 0.11236912729288333}, "type": "Feature"}, {"bbox": [-89.38000000000001, 43.06, -89.33, 43.11], "geometry": {"coordinates": [[[-89.38000000000001, 43.06], [-89.33, 43.06], [-89.33, 43.11], [-89.38000000000001, 43.11], [-89.38000000000001, 43.06]]], "type": "Polygon"}, "id": "2", "properties": {"GEOID": "55025002300", "building": 0.2591259153086086, "car": 0.10895117935820586, "lat": 43.085, "lng": -89.355, "median_income": 52800, "n_images": 5, "name": "East Side/Tenney", "nqi": 0.9007179150519757, "pct_asian": 10, "pct_bachelors_plus": 58, "pct_black": 5, "pct_hispanic": 6, "pct_poc": 25, "pct_white": 75, "sidewalk": 0.10186898376977131, "sky": 0.21293257976582067, "veg": 0.11611565005276055}, "type": "Feature"}, {"bbox": [-89.375, 43.01, -89.32499999999999, 43.059999999999995], "geometry": {"coordinates": [[[-89.375, 43.01], [-89.32499999999999, 43.01], [-89.32499999999999, 43.059999999999995], [-89.375, 43.059999999999995], [-89.375, 43.01]]], "type": "Polygon"}, "id": "3", "properties": {"GEOID": "55025003400", "building": 0.2856145820363153, "car": 0.1955201707932103, "lat": 43.035, "lng": -89.35, "median_income": 32500, "n_images": 6, "name": "South Madison", "nqi": -2.8052696602011746, "pct_asian": 7, "pct_bachelors_plus": 22, "pct_black": 18, "pct_hispanic": 35, "pct_poc": 65, "pct_white": 35, "sidewalk": 0.07635353866983556, "sky": 0.17387180755783618, "veg": 0.10016155296931027}, "type": "Feature"}, {"bbox": [-89.46000000000001, 43.050000000000004, -89.41, 43.1], "geometry": {"coordinates": [[[-89.46000000000001, 43.050000000000004], [-89.41, 43.050000000000004], [-89.41, 43.1], [-89.46000000000001, 43.1], [-89.46000000000001, 43.050000000000004]]], "type": "Polygon"}, "id": "4", "properties": {"GEOID": "55025004500", "building": 0.23185082128154355, "car": 0.07750639925509686, "lat": 43.075, "lng": -89.435, "median_income": 89500, "n_images": 5, "name": "West Side/Hilldale", "nqi": 3.5686397859351433, "pct_asian": 9, "pct_bachelors_plus": 78, "pct_black": 3, "pct_hispanic": 3, "pct_poc": 18, "pct_white": 82, "sidewalk": 0.09917997717304908, "sky": 0.2226256676456273, "veg": 0.1921348175750169}, "type": "Feature"}, {"bbox": [-89.43, 43.035000000000004, -89.38, 43.085], "geometry": {"coordinates": [[[-89.43, 43.035000000000004], [-89.38, 43.035000000000004], [-89.38, 43.085], [-89.43, 43.085], [-89.43, 43.035000000000004]]], "type": "Polygon"}, "id": "5", "properties": {"GEOID": "55025005600", "building": 0.2588447885239118, "car": 0.09203980373055512, "lat": 43.06, "lng": -89.405, "median_income": 57200, "n_images": 8, "name": "Near West/Vilas", "nqi": 2.52708862725974, "pct_asian": 11, "pct_bachelors_plus": 65, "pct_black": 7, "pct_hispanic": 6, "pct_poc": 28, "pct_white": 72, "sidewalk": 0.0954127820518869, "sky": 0.20803334956963127, "veg": 0.18289444776757766}, "type": "Feature"}, {"bbox": [-89.39500000000001, 43.055, -89.345, 43.105], "geometry": {"coordinates": [[[-89.39500000000001, 43.055], [-89.345, 43.055], [-89.345, 43.105], [-89.39500000000001, 43.105], [-89.39500000000001, 43.055]]], "type": "Polygon"}, "id": "6", "properties": {"GEOID": "55025006700", "building": 0.26363530500542826, "car": 0.11416695049873148, "lat": 43.08, "lng": -89.37, "median_income": 48900, "n_images": 7, "name": "Willy St/Atwood", "nqi": 0.7590515966580229, "pct_asian": 8, "pct_bachelors_plus": 55, "pct_black": 9, "pct_hispanic": 8, "pct_poc": 30, "pct_white": 70, "sidewalk": 0.09386007729060987, "sky": 0.19769139777255557, "veg": 0.14233361771061476}, "type": "Feature"}, {"bbox": [-89.44500000000001, 43.015, -89.395, 43.065], "geometry": {"coordinates": [[[-89.44500000000001, 43.015], [-89.395, 43.015], [-89.395, 43.065], [-89.44500000000001, 43.065], [-89.44500000000001, 43.015]]], "type": "Polygon"}, "id": "7", "properties": {"GEOID": "55025007800", "building": 0.2962746968399857, "car": 0.18690415831214577, "lat": 43.04, "lng": -89.42, "median_income": 35100, "n_images": 6, "name": "Meadowood/Allied", "nqi": -3.539813368651666, "pct_asian": 12, "pct_bachelors_plus": 24, "pct_black": 22, "pct_hispanic": 22, "pct_poc": 62, "pct_white": 38, "sidewalk": 0.039141244912366466, "sky": 0.1842187147395358, "veg": 0.10884733588804028}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_5f8c3cb523f11cd44857abab4a6be154.addTo(choropleth_2fe04e4fa9b6786b9fac8f2b57fef2aa);
+        
+    
+    var color_map_2145ec61c1e23821ffb9fa02933fc245 = {};
+
+    
+    color_map_2145ec61c1e23821ffb9fa02933fc245.color = d3.scale.threshold()
+              .domain([32500.0, 32614.22845691383, 32728.456913827657, 32842.685370741485, 32956.91382765531, 33071.14228456914, 33185.37074148297, 33299.59919839679, 33413.82765531062, 33528.05611222445, 33642.284569138275, 33756.513026052104, 33870.74148296593, 33984.96993987976, 34099.19839679359, 34213.42685370742, 34327.655310621245, 34441.88376753507, 34556.112224448894, 34670.34068136272, 34784.56913827655, 34898.79759519038, 35013.02605210421, 35127.254509018036, 35241.482965931864, 35355.71142284569, 35469.93987975952, 35584.16833667335, 35698.39679358718, 35812.625250501005, 35926.85370741483, 36041.082164328654, 36155.31062124248, 36269.53907815631, 36383.76753507014, 36497.99599198397, 36612.224448897796, 36726.452905811624, 36840.68136272545, 36954.90981963928, 37069.13827655311, 37183.36673346693, 37297.59519038076, 37411.82364729459, 37526.052104208415, 37640.28056112224, 37754.50901803607, 37868.7374749499, 37982.96593186373, 38097.194388777556, 38211.422845691384, 38325.65130260521, 38439.87975951904, 38554.10821643287, 38668.3366733467, 38782.56513026052, 38896.79358717435, 39011.022044088175, 39125.250501002, 39239.47895791583, 39353.70741482966, 39467.93587174349, 39582.164328657316, 39696.392785571144, 39810.62124248497, 39924.849699398794, 40039.07815631262, 40153.30661322645, 40267.53507014028, 40381.76352705411, 40495.991983967935, 40610.22044088176, 40724.44889779559, 40838.67735470942, 40952.90581162325, 41067.13426853708, 41181.362725450905, 41295.59118236473, 41409.81963927856, 41524.04809619238, 41638.27655310621, 41752.50501002004, 41866.73346693387, 41980.961923847695, 42095.19038076152, 42209.41883767535, 42323.64729458918, 42437.87575150301, 42552.10420841683, 42666.33266533066, 42780.561122244486, 42894.789579158314, 43009.01803607214, 43123.24649298597, 43237.4749498998, 43351.70340681363, 43465.931863727455, 43580.160320641284, 43694.38877755511, 43808.61723446894, 43922.84569138277, 44037.0741482966, 44151.302605210425, 44265.531062124246, 44379.759519038074, 44493.9879759519, 44608.21643286573, 44722.44488977956, 44836.67334669339, 44950.901803607216, 45065.130260521044, 45179.35871743487, 45293.58717434869, 45407.81563126252, 45522.04408817635, 45636.27254509018, 45750.501002004006, 45864.729458917835, 45978.95791583166, 46093.18637274549, 46207.41482965932, 46321.64328657315, 46435.871743486976, 46550.100200400804, 46664.32865731463, 46778.55711422846, 46892.78557114229, 47007.01402805611, 47121.24248496994, 47235.47094188377, 47349.699398797595, 47463.92785571142, 47578.15631262525, 47692.38476953908, 47806.61322645291, 47920.841683366736, 48035.07014028056, 48149.298597194385, 48263.52705410821, 48377.75551102204, 48491.98396793587, 48606.2124248497, 48720.44088176353, 48834.669338677355, 48948.89779559118, 49063.12625250501, 49177.35470941884, 49291.58316633267, 49405.811623246496, 49520.040080160325, 49634.26853707415, 49748.49699398798, 49862.7254509018, 49976.95390781563, 50091.18236472946, 50205.41082164329, 50319.639278557115, 50433.86773547094, 50548.096192384764, 50662.32464929859, 50776.55310621242, 50890.78156312625, 51005.01002004008, 51119.238476953906, 51233.466933867734, 51347.69539078156, 51461.92384769539, 51576.15230460922, 51690.38076152305, 51804.609218436875, 51918.837675350704, 52033.06613226453, 52147.29458917836, 52261.52304609219, 52375.75150300602, 52489.979959919845, 52604.208416833666, 52718.436873747494, 52832.66533066132, 52946.89378757515, 53061.12224448898, 53175.35070140281, 53289.57915831663, 53403.80761523046, 53518.036072144285, 53632.26452905811, 53746.49298597194, 53860.72144288577, 53974.9498997996, 54089.178356713426, 54203.406813627254, 54317.63527054108, 54431.86372745491, 54546.09218436874, 54660.32064128257, 54774.549098196396, 54888.777555110224, 55003.00601202405, 55117.23446893788, 55231.46292585171, 55345.69138276553, 55459.91983967936, 55574.14829659319, 55688.376753507015, 55802.60521042084, 55916.833667334664, 56031.06212424849, 56145.29058116232, 56259.51903807615, 56373.74749498998, 56487.975951903805, 56602.20440881763, 56716.43286573146, 56830.66132264529, 56944.88977955912, 57059.11823647295, 57173.346693386775, 57287.5751503006, 57401.80360721443, 57516.03206412826, 57630.26052104209, 57744.488977955916, 57858.717434869744, 57972.945891783565, 58087.174348697394, 58201.40280561122, 58315.63126252505, 58429.85971943888, 58544.08817635271, 58658.31663326653, 58772.545090180356, 58886.773547094184, 59001.00200400801, 59115.23046092184, 59229.45891783567, 59343.6873747495, 59457.915831663326, 59572.144288577154, 59686.37274549098, 59800.60120240481, 59914.82965931864, 60029.05811623247, 60143.286573146295, 60257.51503006012, 60371.74348697395, 60485.97194388778, 60600.20040080161, 60714.42885771543, 60828.65731462926, 60942.885771543086, 61057.114228456914, 61171.34268537074, 61285.57114228457, 61399.79959919839, 61514.02805611222, 61628.25651302605, 61742.48496993988, 61856.713426853705, 61970.94188376753, 62085.17034068136, 62199.39879759519, 62313.62725450902, 62427.855711422846, 62542.084168336674, 62656.3126252505, 62770.54108216433, 62884.76953907816, 62998.99799599199, 63113.226452905816, 63227.454909819644, 63341.68336673347, 63455.91182364729, 63570.14028056112, 63684.36873747495, 63798.59719438878, 63912.825651302606, 64027.054108216435, 64141.282565130256, 64255.511022044084, 64369.73947895791, 64483.96793587174, 64598.19639278557, 64712.4248496994, 64826.653306613225, 64940.88176352705, 65055.11022044088, 65169.33867735471, 65283.56713426854, 65397.79559118237, 65512.024048096195, 65626.25250501002, 65740.48096192385, 65854.70941883768, 65968.9378757515, 66083.16633266534, 66197.39478957915, 66311.62324649299, 66425.8517034068, 66540.08016032065, 66654.30861723446, 66768.5370741483, 66882.76553106212, 66996.99398797596, 67111.22244488978, 67225.4509018036, 67339.67935871743, 67453.90781563126, 67568.13627254509, 67682.36472945892, 67796.59318637275, 67910.82164328657, 68025.0501002004, 68139.27855711423, 68253.50701402806, 68367.73547094189, 68481.96392785572, 68596.19238476953, 68710.42084168337, 68824.64929859719, 68938.87775551103, 69053.10621242484, 69167.33466933868, 69281.5631262525, 69395.79158316634, 69510.02004008016, 69624.248496994, 69738.47695390781, 69852.70541082164, 69966.93386773547, 70081.1623246493, 70195.39078156312, 70309.61923847695, 70423.84769539078, 70538.07615230461, 70652.30460921844, 70766.53306613227, 70880.7615230461, 70994.98997995992, 71109.21843687375, 71223.44689378756, 71337.67535070141, 71451.90380761522, 71566.13226452906, 71680.36072144288, 71794.58917835672, 71908.81763527053, 72023.04609218438, 72137.27454909819, 72251.50300601203, 72365.73146292585, 72479.95991983969, 72594.1883767535, 72708.41683366733, 72822.64529058116, 72936.87374749499, 73051.10220440882, 73165.33066132265, 73279.55911823647, 73393.7875751503, 73508.01603206413, 73622.24448897796, 73736.47294589179, 73850.70140280561, 73964.92985971944, 74079.15831663326, 74193.3867735471, 74307.61523046091, 74421.84368737476, 74536.07214428857, 74650.30060120241, 74764.52905811623, 74878.75751503007, 74992.98597194388, 75107.21442885773, 75221.44288577154, 75335.67134268537, 75449.8997995992, 75564.12825651302, 75678.35671342685, 75792.58517034068, 75906.81362725451, 76021.04208416834, 76135.27054108217, 76249.498997996, 76363.72745490982, 76477.95591182365, 76592.18436873748, 76706.41282565129, 76820.64128256514, 76934.86973947895, 77049.09819639279, 77163.3266533066, 77277.55511022045, 77391.78356713426, 77506.0120240481, 77620.24048096192, 77734.46893787576, 77848.69739478957, 77962.92585170342, 78077.15430861723, 78191.38276553106, 78305.61122244489, 78419.83967935872, 78534.06813627254, 78648.29659318637, 78762.5250501002, 78876.75350701403, 78990.98196392786, 79105.21042084169, 79219.43887775551, 79333.66733466933, 79447.89579158317, 79562.12424849698, 79676.35270541083, 79790.58116232464, 79904.80961923848, 80019.0380761523, 80133.26653306614, 80247.49498997995, 80361.7234468938, 80475.95190380761, 80590.18036072145, 80704.40881763527, 80818.6372745491, 80932.86573146292, 81047.09418837675, 81161.32264529058, 81275.55110220441, 81389.77955911824, 81504.00801603206, 81618.2364729459, 81732.46492985972, 81846.69338677355, 81960.92184368738, 82075.1503006012, 82189.37875751502, 82303.60721442886, 82417.83567134268, 82532.06412825652, 82646.29258517033, 82760.52104208418, 82874.74949899799, 82988.97795591183, 83103.20641282565, 83217.43486973949, 83331.6633266533, 83445.89178356713, 83560.12024048096, 83674.34869739479, 83788.57715430862, 83902.80561122244, 84017.03406813627, 84131.2625250501, 84245.49098196393, 84359.71943887776, 84473.94789579159, 84588.17635270541, 84702.40480961924, 84816.63326653306, 84930.8617234469, 85045.09018036071, 85159.31863727455, 85273.54709418837, 85387.77555110221, 85502.00400801603, 85616.23246492987, 85730.46092184368, 85844.68937875752, 85958.91783567134, 86073.14629258518, 86187.374749499, 86301.60320641282, 86415.83166332665, 86530.06012024048, 86644.28857715431, 86758.51703406814, 86872.74549098196, 86986.97394789579, 87101.20240480962, 87215.43086172345, 87329.65931863728, 87443.8877755511, 87558.11623246493, 87672.34468937875, 87786.57314629259, 87900.8016032064, 88015.03006012025, 88129.25851703406, 88243.4869739479, 88357.71543086172, 88471.94388777556, 88586.17234468937, 88700.40080160322, 88814.62925851703, 88928.85771543086, 89043.08617234469, 89157.31462925852, 89271.54308617234, 89385.77154308617, 89500.0])
+              .range(['#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#f6eff7ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#d0d1e6ff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#a6bddbff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#67a9cfff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#1c9099ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff', '#016c59ff']);
+    
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.x = d3.scale.linear()
+              .domain([32500.0, 89500.0])
+              .range([0, 450 - 50]);
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.legend = L.control({position: 'topright'});
+    color_map_2145ec61c1e23821ffb9fa02933fc245.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_2145ec61c1e23821ffb9fa02933fc245.legend.addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.xAxis = d3.svg.axis()
+        .scale(color_map_2145ec61c1e23821ffb9fa02933fc245.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([32500.0, 42000.0, 51500.0, 61000.0, 70500.0, 80000.0, 89500.0]);
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.g = color_map_2145ec61c1e23821ffb9fa02933fc245.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.g.selectAll("rect")
+        .data(color_map_2145ec61c1e23821ffb9fa02933fc245.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_2145ec61c1e23821ffb9fa02933fc245.x(color_map_2145ec61c1e23821ffb9fa02933fc245.color.domain()[i - 1]) : color_map_2145ec61c1e23821ffb9fa02933fc245.x.range()[0],
+            x1: i < color_map_2145ec61c1e23821ffb9fa02933fc245.color.domain().length ? color_map_2145ec61c1e23821ffb9fa02933fc245.x(color_map_2145ec61c1e23821ffb9fa02933fc245.color.domain()[i]) : color_map_2145ec61c1e23821ffb9fa02933fc245.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_2145ec61c1e23821ffb9fa02933fc245.g.call(color_map_2145ec61c1e23821ffb9fa02933fc245.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Median Income ($) \u2014 darker = wealthier");
+    
+            choropleth_2fe04e4fa9b6786b9fac8f2b57fef2aa.addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+            var circle_marker_ee615fae0d331bd6699ea9266f935186 = L.circleMarker(
+                [43.0747, -89.3842],
+                {"bubblingMouseEvents": true, "color": "#fbbf24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbbf24", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_1d8158857451f39d1c2257cba35adf63 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_12e05c272dccebc8019c3db83f315b54 = $(`<div id="html_12e05c272dccebc8019c3db83f315b54" style="width: 100.0%; height: 100.0%;"><b>Downtown / Capitol</b><br>Income: $68,500<br>AI Score: 76<br>Gap: +46</div>`)[0];
+                popup_1d8158857451f39d1c2257cba35adf63.setContent(html_12e05c272dccebc8019c3db83f315b54);
+            
+        
+
+        circle_marker_ee615fae0d331bd6699ea9266f935186.bindPopup(popup_1d8158857451f39d1c2257cba35adf63)
+        ;
+
+        
+    
+    
+            circle_marker_ee615fae0d331bd6699ea9266f935186.bindTooltip(
+                `<div>
+                     Downtown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d108aeebfcaeb35565899b1465cbfa4 = L.circleMarker(
+                [43.11, -89.365],
+                {"bubblingMouseEvents": true, "color": "#e2e8f0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e2e8f0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_4aaef4f4258069877200d3a3fd7fba9f = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_cf4fc67706881847e345c68d3bc3fed8 = $(`<div id="html_cf4fc67706881847e345c68d3bc3fed8" style="width: 100.0%; height: 100.0%;"><b>Northside / Sherman</b><br>Income: $38,200<br>AI Score: 58<br>Gap: +9</div>`)[0];
+                popup_4aaef4f4258069877200d3a3fd7fba9f.setContent(html_cf4fc67706881847e345c68d3bc3fed8);
+            
+        
+
+        circle_marker_1d108aeebfcaeb35565899b1465cbfa4.bindPopup(popup_4aaef4f4258069877200d3a3fd7fba9f)
+        ;
+
+        
+    
+    
+            circle_marker_1d108aeebfcaeb35565899b1465cbfa4.bindTooltip(
+                `<div>
+                     Northside
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1c00174fa736762cd671aea0942c2b9 = L.circleMarker(
+                [43.085, -89.355],
+                {"bubblingMouseEvents": true, "color": "#fbbf24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbbf24", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_c3ca333944372a01ce9334fe5c10dbbc = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c4bb750ccb81579cd9350b6be41411f1 = $(`<div id="html_c4bb750ccb81579cd9350b6be41411f1" style="width: 100.0%; height: 100.0%;"><b>East Side / Tenney</b><br>Income: $52,800<br>AI Score: 73<br>Gap: +19</div>`)[0];
+                popup_c3ca333944372a01ce9334fe5c10dbbc.setContent(html_c4bb750ccb81579cd9350b6be41411f1);
+            
+        
+
+        circle_marker_b1c00174fa736762cd671aea0942c2b9.bindPopup(popup_c3ca333944372a01ce9334fe5c10dbbc)
+        ;
+
+        
+    
+    
+            circle_marker_b1c00174fa736762cd671aea0942c2b9.bindTooltip(
+                `<div>
+                     East Side
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3eaa9e8e0dc6a091b3b731bfd8e1f09 = L.circleMarker(
+                [43.035, -89.35],
+                {"bubblingMouseEvents": true, "color": "#e2e8f0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e2e8f0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_6d59ebe5fddf7bee387d421899174f6d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_23313ba5eee4397585e2d4a9982ac9e9 = $(`<div id="html_23313ba5eee4397585e2d4a9982ac9e9" style="width: 100.0%; height: 100.0%;"><b>South Madison</b><br>Income: $32,500<br>AI Score: 50<br>Gap: +7</div>`)[0];
+                popup_6d59ebe5fddf7bee387d421899174f6d.setContent(html_23313ba5eee4397585e2d4a9982ac9e9);
+            
+        
+
+        circle_marker_b3eaa9e8e0dc6a091b3b731bfd8e1f09.bindPopup(popup_6d59ebe5fddf7bee387d421899174f6d)
+        ;
+
+        
+    
+    
+            circle_marker_b3eaa9e8e0dc6a091b3b731bfd8e1f09.bindTooltip(
+                `<div>
+                     South Madison
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1cfe7b1c31f9c82d3e82fc392d4b7e2 = L.circleMarker(
+                [43.075, -89.435],
+                {"bubblingMouseEvents": true, "color": "#fbbf24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbbf24", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_528ff3bf3fbd2fb97f1d9350a829e42e = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c1ad492ac23e1f987d6de303731032e3 = $(`<div id="html_c1ad492ac23e1f987d6de303731032e3" style="width: 100.0%; height: 100.0%;"><b>West Side / Hilldale</b><br>Income: $89,500<br>AI Score: 84<br>Gap: +15</div>`)[0];
+                popup_528ff3bf3fbd2fb97f1d9350a829e42e.setContent(html_c1ad492ac23e1f987d6de303731032e3);
+            
+        
+
+        circle_marker_e1cfe7b1c31f9c82d3e82fc392d4b7e2.bindPopup(popup_528ff3bf3fbd2fb97f1d9350a829e42e)
+        ;
+
+        
+    
+    
+            circle_marker_e1cfe7b1c31f9c82d3e82fc392d4b7e2.bindTooltip(
+                `<div>
+                     West Side
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b200a4a514a51b9363d958e1e6806dd4 = L.circleMarker(
+                [43.06, -89.405],
+                {"bubblingMouseEvents": true, "color": "#fbbf24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbbf24", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_af57605e041441fad4bc10aae9c5f572 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ce54bcf830938c9eab193ec7ea323035 = $(`<div id="html_ce54bcf830938c9eab193ec7ea323035" style="width: 100.0%; height: 100.0%;"><b>Near West / Vilas</b><br>Income: $57,200<br>AI Score: 76<br>Gap: +19</div>`)[0];
+                popup_af57605e041441fad4bc10aae9c5f572.setContent(html_ce54bcf830938c9eab193ec7ea323035);
+            
+        
+
+        circle_marker_b200a4a514a51b9363d958e1e6806dd4.bindPopup(popup_af57605e041441fad4bc10aae9c5f572)
+        ;
+
+        
+    
+    
+            circle_marker_b200a4a514a51b9363d958e1e6806dd4.bindTooltip(
+                `<div>
+                     Near West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9219165bfd15e44dc85732e9dbab6e89 = L.circleMarker(
+                [43.08, -89.37],
+                {"bubblingMouseEvents": true, "color": "#fbbf24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fbbf24", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_d9f10a6be3441d493a304bed964581ac = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_60dc734080dc5dbc375553c8ad55fe5e = $(`<div id="html_60dc734080dc5dbc375553c8ad55fe5e" style="width: 100.0%; height: 100.0%;"><b>Willy St / Atwood</b><br>Income: $48,900<br>AI Score: 69<br>Gap: +20</div>`)[0];
+                popup_d9f10a6be3441d493a304bed964581ac.setContent(html_60dc734080dc5dbc375553c8ad55fe5e);
+            
+        
+
+        circle_marker_9219165bfd15e44dc85732e9dbab6e89.bindPopup(popup_d9f10a6be3441d493a304bed964581ac)
+        ;
+
+        
+    
+    
+            circle_marker_9219165bfd15e44dc85732e9dbab6e89.bindTooltip(
+                `<div>
+                     Willy St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5d2704336b80f17e34df8132c448514 = L.circleMarker(
+                [43.04, -89.42],
+                {"bubblingMouseEvents": true, "color": "#e2e8f0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e2e8f0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_d7493d9911d280e4dd8e187e76f1fce1);
+        
+    
+        var popup_ef5c4cf45ad48b3e266d528a3092ffcd = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_90ea5fa14d0fa17e55aaac43c07c16d1 = $(`<div id="html_90ea5fa14d0fa17e55aaac43c07c16d1" style="width: 100.0%; height: 100.0%;"><b>Meadowood / Allied</b><br>Income: $35,100<br>AI Score: 47<br>Gap: +7</div>`)[0];
+                popup_ef5c4cf45ad48b3e266d528a3092ffcd.setContent(html_90ea5fa14d0fa17e55aaac43c07c16d1);
+            
+        
+
+        circle_marker_d5d2704336b80f17e34df8132c448514.bindPopup(popup_ef5c4cf45ad48b3e266d528a3092ffcd)
+        ;
+
+        
+    
+    
+            circle_marker_d5d2704336b80f17e34df8132c448514.bindTooltip(
+                `<div>
+                     Meadowood
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

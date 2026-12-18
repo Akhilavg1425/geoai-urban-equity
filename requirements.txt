@@ -1,0 +1,12 @@
+pandas
+numpy
+geopandas
+shapely
+matplotlib
+seaborn
+scipy
+statsmodels
+esda
+libpysal
+folium
+jupyterlab

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f16d27b6f375c4b2dd9f0a8626a1f76b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="position:fixed; bottom:30px; right:30px; z-index:9999; background:white;
+            border:1px solid #cbd5e1; border-radius:8px; padding:12px; font-size:12px; font-family:sans-serif">
+    <b style="font-size:13px">AI Composite Score</b><br>
+    <span style="color:#16a34a">●</span> ≥ 75 — High<br>
+    <span style="color:#65a30d">●</span> 65–74 — Medium-High<br>
+    <span style="color:#f59e0b">●</span> 55–64 — Medium-Low<br>
+    <span style="color:#ef4444">●</span> &lt; 55 — Low<br>
+    <hr style="margin:4px 0">
+    <small>Bubble size ∝ AI score<br>Click for full stats</small>
+</div>
+    
+            <div class="folium-map" id="map_f16d27b6f375c4b2dd9f0a8626a1f76b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f16d27b6f375c4b2dd9f0a8626a1f76b = L.map(
+                "map_f16d27b6f375c4b2dd9f0a8626a1f76b",
+                {
+                    center: [43.073, -89.401],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7f5e656737cc4861bcc19fb86612629b = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7f5e656737cc4861bcc19fb86612629b.addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+            var choropleth_c71a9135aeab5cdd40fe803ced438ac3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_df89e8701c21e13904af9aadd016b899_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillColor": "#fd8d3c", "fillOpacity": 0.7, "opacity": 0.3, "weight": 1};
+            }
+        }
+
+        function geo_json_df89e8701c21e13904af9aadd016b899_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_df89e8701c21e13904af9aadd016b899 = L.geoJson(null, {
+                onEachFeature: geo_json_df89e8701c21e13904af9aadd016b899_onEachFeature,
+            
+                style: geo_json_df89e8701c21e13904af9aadd016b899_styler,
+            ...{
+}
+        });
+
+        function geo_json_df89e8701c21e13904af9aadd016b899_add (data) {
+            geo_json_df89e8701c21e13904af9aadd016b899
+                .addData(data);
+        }
+            geo_json_df89e8701c21e13904af9aadd016b899_add({"bbox": [-89.375, 43.01, -89.32499999999999, 43.059999999999995], "features": [{"bbox": [-89.375, 43.01, -89.32499999999999, 43.059999999999995], "geometry": {"coordinates": [[[-89.375, 43.01], [-89.32499999999999, 43.01], [-89.32499999999999, 43.059999999999995], [-89.375, 43.059999999999995], [-89.375, 43.01]]], "type": "Polygon"}, "id": "3", "properties": {"GEOID": "55025003400", "_lat": 43.035, "_lng": -89.35, "actual_safety": 37.0, "ai_building": 38.0, "ai_composite": 49.9, "ai_greenery": 62.0, "ai_safety": 44.0, "ai_walkability": 58.0, "crime_rate": 42.0, "lat": 43.035, "lng": -89.35, "median_home_value": 165000.0, "median_income_x": 32500, "median_income_y": 32500.0, "name": "South Madison", "neighborhood": "South Madison", "nqi": -2.8052696602011746, "pct_asian": 7, "pct_bachelors": 22.0, "pct_bachelors_plus": 22, "pct_black": 18, "pct_hispanic": 35, "pct_poc_x": 65, "pct_poc_y": 65.0, "pct_white": 35, "perception_gap": 7.0}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_df89e8701c21e13904af9aadd016b899.addTo(choropleth_c71a9135aeab5cdd40fe803ced438ac3);
+        
+    
+    var color_map_5a22e0b725ff0e7f6580fee4c4ebbd29 = {};
+
+    
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.color = d3.scale.threshold()
+              .domain([49.4, 49.40200400801603, 49.404008016032066, 49.406012024048096, 49.408016032064126, 49.410020040080155, 49.41202404809619, 49.41402805611222, 49.41603206412825, 49.41803607214429, 49.42004008016032, 49.42204408817635, 49.42404809619239, 49.426052104208416, 49.428056112224446, 49.430060120240476, 49.43206412825651, 49.43406813627254, 49.43607214428857, 49.43807615230461, 49.44008016032064, 49.44208416833667, 49.44408817635271, 49.44609218436874, 49.44809619238477, 49.4501002004008, 49.452104208416834, 49.454108216432864, 49.456112224448894, 49.45811623246493, 49.46012024048096, 49.46212424849699, 49.46412825651302, 49.46613226452906, 49.46813627254509, 49.47014028056112, 49.472144288577155, 49.474148296593185, 49.476152304609215, 49.47815631262525, 49.48016032064128, 49.48216432865731, 49.48416833667334, 49.48617234468938, 49.48817635270541, 49.49018036072144, 49.492184368737476, 49.494188376753506, 49.496192384769536, 49.49819639278557, 49.5002004008016, 49.50220440881763, 49.50420841683366, 49.5062124248497, 49.50821643286573, 49.51022044088176, 49.5122244488978, 49.51422845691383, 49.51623246492986, 49.51823647294589, 49.520240480961924, 49.522244488977954, 49.524248496993984, 49.52625250501002, 49.52825651302605, 49.53026052104208, 49.53226452905812, 49.53426853707415, 49.53627254509018, 49.53827655310621, 49.540280561122245, 49.542284569138275, 49.544288577154305, 49.54629258517034, 49.54829659318637, 49.5503006012024, 49.55230460921844, 49.55430861723447, 49.5563126252505, 49.55831663326653, 49.560320641282566, 49.562324649298596, 49.564328657314626, 49.56633266533066, 49.56833667334669, 49.57034068136272, 49.57234468937876, 49.57434869739479, 49.57635270541082, 49.57835671342685, 49.58036072144289, 49.58236472945892, 49.584368737474946, 49.58637274549098, 49.58837675350701, 49.59038076152304, 49.59238476953907, 49.59438877755511, 49.59639278557114, 49.59839679358717, 49.60040080160321, 49.60240480961924, 49.60440881763527, 49.606412825651304, 49.608416833667334, 49.610420841683364, 49.612424849699394, 49.61442885771543, 49.61643286573146, 49.61843687374749, 49.62044088176353, 49.62244488977956, 49.62444889779559, 49.626452905811625, 49.628456913827655, 49.630460921843685, 49.632464929859715, 49.63446893787575, 49.63647294589178, 49.63847695390781, 49.64048096192385, 49.64248496993988, 49.64448897795591, 49.64649298597194, 49.648496993987976, 49.650501002004006, 49.652505010020036, 49.65450901803607, 49.6565130260521, 49.65851703406813, 49.66052104208417, 49.6625250501002, 49.66452905811623, 49.66653306613226, 49.6685370741483, 49.67054108216433, 49.67254509018036, 49.674549098196394, 49.676553106212424, 49.678557114228454, 49.68056112224449, 49.68256513026052, 49.68456913827655, 49.68657314629258, 49.68857715430862, 49.69058116232465, 49.69258517034068, 49.694589178356715, 49.696593186372745, 49.698597194388775, 49.700601202404805, 49.70260521042084, 49.70460921843687, 49.7066132264529, 49.70861723446894, 49.71062124248497, 49.712625250501, 49.714629258517036, 49.716633266533066, 49.718637274549096, 49.720641282565126, 49.72264529058116, 49.72464929859719, 49.72665330661322, 49.72865731462926, 49.73066132264529, 49.73266533066132, 49.73466933867736, 49.73667334669339, 49.73867735470942, 49.74068136272545, 49.74268537074148, 49.74468937875751, 49.74669338677354, 49.74869739478958, 49.75070140280561, 49.75270541082164, 49.75470941883768, 49.75671342685371, 49.75871743486974, 49.76072144288577, 49.762725450901804, 49.764729458917834, 49.766733466933864, 49.7687374749499, 49.77074148296593, 49.77274549098196, 49.77474949899799, 49.77675350701403, 49.77875751503006, 49.78076152304609, 49.782765531062125, 49.784769539078155, 49.786773547094185, 49.78877755511022, 49.79078156312625, 49.79278557114228, 49.79478957915831, 49.79679358717435, 49.79879759519038, 49.80080160320641, 49.802805611222446, 49.804809619238476, 49.806813627254506, 49.80881763527054, 49.81082164328657, 49.8128256513026, 49.81482965931863, 49.81683366733467, 49.8188376753507, 49.82084168336673, 49.82284569138277, 49.8248496993988, 49.82685370741483, 49.82885771543086, 49.830861723446894, 49.832865731462924, 49.834869739478954, 49.83687374749499, 49.83887775551102, 49.84088176352705, 49.84288577154309, 49.84488977955912, 49.84689378757515, 49.84889779559118, 49.850901803607215, 49.852905811623245, 49.854909819639275, 49.85691382765531, 49.85891783567134, 49.86092184368737, 49.86292585170341, 49.86492985971944, 49.86693386773547, 49.8689378757515, 49.870941883767536, 49.872945891783566, 49.874949899799596, 49.87695390781563, 49.87895791583166, 49.88096192384769, 49.88296593186372, 49.88496993987976, 49.88697394789579, 49.88897795591182, 49.89098196392786, 49.89298597194389, 49.89498997995992, 49.896993987975954, 49.898997995991984, 49.901002004008014, 49.90300601202404, 49.90501002004008, 49.90701402805611, 49.90901803607214, 49.91102204408818, 49.91302605210421, 49.91503006012024, 49.917034068136275, 49.919038076152304, 49.921042084168334, 49.923046092184364, 49.9250501002004, 49.92705410821643, 49.92905811623246, 49.9310621242485, 49.93306613226453, 49.93507014028056, 49.93707414829659, 49.939078156312625, 49.941082164328655, 49.943086172344685, 49.94509018036072, 49.94709418837675, 49.94909819639278, 49.95110220440882, 49.95310621242485, 49.95511022044088, 49.95711422845691, 49.959118236472946, 49.961122244488976, 49.963126252505006, 49.96513026052104, 49.96713426853707, 49.9691382765531, 49.97114228456914, 49.97314629258517, 49.9751503006012, 49.97715430861723, 49.97915831663327, 49.9811623246493, 49.98316633266533, 49.985170340681364, 49.987174348697394, 49.989178356713424, 49.991182364729454, 49.99318637274549, 49.99519038076152, 49.99719438877755, 49.99919839679359, 50.00120240480962, 50.00320641282565, 50.005210420841685, 50.007214428857715, 50.009218436873745, 50.011222444889775, 50.01322645290581, 50.01523046092184, 50.01723446893787, 50.01923847695391, 50.02124248496994, 50.02324649298597, 50.025250501002006, 50.027254509018036, 50.029258517034066, 50.031262525050096, 50.03326653306613, 50.03527054108216, 50.03727454909819, 50.03927855711423, 50.04128256513026, 50.04328657314629, 50.04529058116232, 50.04729458917836, 50.04929859719439, 50.05130260521042, 50.053306613226454, 50.055310621242484, 50.057314629258514, 50.05931863727455, 50.06132264529058, 50.06332665330661, 50.06533066132264, 50.06733466933868, 50.06933867735471, 50.07134268537074, 50.073346693386775, 50.075350701402805, 50.077354709418834, 50.07935871743487, 50.0813627254509, 50.08336673346693, 50.08537074148296, 50.087374749499, 50.08937875751503, 50.09138276553106, 50.093386773547095, 50.095390781563125, 50.097394789579155, 50.09939879759519, 50.10140280561122, 50.10340681362725, 50.10541082164328, 50.10741482965932, 50.10941883767535, 50.11142284569138, 50.113426853707416, 50.115430861723446, 50.117434869739476, 50.119438877755506, 50.12144288577154, 50.12344689378757, 50.1254509018036, 50.12745490981964, 50.12945891783567, 50.1314629258517, 50.13346693386774, 50.13547094188377, 50.1374749498998, 50.13947895791583, 50.141482965931864, 50.143486973947894, 50.145490981963924, 50.14749498997996, 50.14949899799599, 50.15150300601202, 50.15350701402806, 50.15551102204409, 50.15751503006012, 50.15951903807615, 50.161523046092185, 50.163527054108215, 50.165531062124245, 50.16753507014028, 50.16953907815631, 50.17154308617234, 50.17354709418837, 50.17555110220441, 50.17755511022044, 50.17955911823647, 50.181563126252506, 50.183567134268536, 50.185571142284566, 50.1875751503006, 50.18957915831663, 50.19158316633266, 50.19358717434869, 50.19559118236473, 50.19759519038076, 50.19959919839679, 50.20160320641283, 50.20360721442886, 50.20561122244489, 50.207615230460924, 50.209619238476954, 50.211623246492984, 50.213627254509014, 50.21563126252505, 50.21763527054108, 50.21963927855711, 50.22164328657315, 50.22364729458918, 50.22565130260521, 50.227655310621245, 50.229659318637275, 50.231663326653305, 50.233667334669335, 50.23567134268537, 50.2376753507014, 50.23967935871743, 50.24168336673347, 50.2436873747495, 50.24569138276553, 50.24769539078156, 50.249699398797596, 50.251703406813625, 50.253707414829655, 50.25571142284569, 50.25771543086172, 50.25971943887775, 50.26172344689379, 50.26372745490982, 50.26573146292585, 50.26773547094188, 50.269739478957916, 50.271743486973946, 50.273747494989976, 50.27575150300601, 50.27775551102204, 50.27975951903807, 50.28176352705411, 50.28376753507014, 50.28577154308617, 50.2877755511022, 50.28977955911824, 50.29178356713427, 50.2937875751503, 50.295791583166334, 50.297795591182364, 50.299799599198394, 50.301803607214424, 50.30380761523046, 50.30581162324649, 50.30781563126252, 50.30981963927856, 50.31182364729459, 50.31382765531062, 50.315831663326655, 50.317835671342685, 50.319839679358715, 50.321843687374745, 50.32384769539078, 50.32585170340681, 50.32785571142284, 50.32985971943888, 50.33186372745491, 50.33386773547094, 50.335871743486976, 50.337875751503006, 50.339879759519036, 50.341883767535066, 50.3438877755511, 50.34589178356713, 50.34789579158316, 50.3498997995992, 50.35190380761523, 50.35390781563126, 50.35591182364729, 50.35791583166333, 50.35991983967936, 50.36192384769539, 50.363927855711424, 50.365931863727454, 50.367935871743484, 50.36993987975952, 50.37194388777555, 50.37394789579158, 50.37595190380761, 50.37795591182365, 50.37995991983968, 50.38196392785571, 50.383967935871745, 50.385971943887775, 50.387975951903805, 50.38997995991984, 50.39198396793587, 50.3939879759519, 50.39599198396793, 50.39799599198397, 50.4])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff']);
+    
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x = d3.scale.linear()
+              .domain([49.4, 50.4])
+              .range([0, 450 - 50]);
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.legend = L.control({position: 'topright'});
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.legend.addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.xAxis = d3.svg.axis()
+        .scale(color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([49.4, 49.56666666666666, 49.733333333333334, 49.9, 50.06666666666666, 50.233333333333334, 50.4]);
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.g = color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.g.selectAll("rect")
+        .data(color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x(color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.color.domain()[i - 1]) : color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x.range()[0],
+            x1: i < color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.color.domain().length ? color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x(color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.color.domain()[i]) : color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.g.call(color_map_5a22e0b725ff0e7f6580fee4c4ebbd29.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("AI Composite Perception Score (0\u2013100)");
+    
+            choropleth_c71a9135aeab5cdd40fe803ced438ac3.addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+            var circle_marker_dc348678eac18fc4b881ecfad729b2b5 = L.circleMarker(
+                [43.0747, -89.3842],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_0a3a494e37bc4cda3607d119d9b407f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_03c4cb8615a9066d92f0cc37727128fe = $(`<div id="html_03c4cb8615a9066d92f0cc37727128fe" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>Downtown / Capitol</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#16a34a'><b>76/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>78</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>92</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>45</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>32</td></tr><tr><td>Median Income</td><td style='text-align:right'>$68,500</td></tr><tr><td>% POC</td><td style='text-align:right'>32%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$385,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>45/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#ef4444'><b>+46</b></td></tr></table></div></div>`)[0];
+                popup_0a3a494e37bc4cda3607d119d9b407f6.setContent(html_03c4cb8615a9066d92f0cc37727128fe);
+            
+        
+
+        circle_marker_dc348678eac18fc4b881ecfad729b2b5.bindPopup(popup_0a3a494e37bc4cda3607d119d9b407f6)
+        ;
+
+        
+    
+    
+            circle_marker_dc348678eac18fc4b881ecfad729b2b5.bindTooltip(
+                `<div>
+                     Downtown — AI: 76
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_772e1619dd47a5d19410e091d9774af1 = L.circleMarker(
+                [43.11, -89.365],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_6ecaa2ddf92529856a8edb86ac068e52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a692c40dbc249b55b7ce3d7a45e362bc = $(`<div id="html_a692c40dbc249b55b7ce3d7a45e362bc" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>Northside / Sherman</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#f59e0b'><b>58/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>52</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>65</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>68</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>43</td></tr><tr><td>Median Income</td><td style='text-align:right'>$38,200</td></tr><tr><td>% POC</td><td style='text-align:right'>58%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$185,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>38/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#64748b'><b>+9</b></td></tr></table></div></div>`)[0];
+                popup_6ecaa2ddf92529856a8edb86ac068e52.setContent(html_a692c40dbc249b55b7ce3d7a45e362bc);
+            
+        
+
+        circle_marker_772e1619dd47a5d19410e091d9774af1.bindPopup(popup_6ecaa2ddf92529856a8edb86ac068e52)
+        ;
+
+        
+    
+    
+            circle_marker_772e1619dd47a5d19410e091d9774af1.bindTooltip(
+                `<div>
+                     Northside — AI: 58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_973c50cc060ec8aa1e506394b0e2f1a3 = L.circleMarker(
+                [43.085, -89.355],
+                {"bubblingMouseEvents": true, "color": "#65a30d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#65a30d", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_614b76936af9faaf1419165bcb7fc771 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_559db9b42e899976fc1032f58b825300 = $(`<div id="html_559db9b42e899976fc1032f58b825300" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>East Side / Tenney</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#65a30d'><b>73/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>71</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>78</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>72</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>52</td></tr><tr><td>Median Income</td><td style='text-align:right'>$52,800</td></tr><tr><td>% POC</td><td style='text-align:right'>25%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$295,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>32/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#ef4444'><b>+19</b></td></tr></table></div></div>`)[0];
+                popup_614b76936af9faaf1419165bcb7fc771.setContent(html_559db9b42e899976fc1032f58b825300);
+            
+        
+
+        circle_marker_973c50cc060ec8aa1e506394b0e2f1a3.bindPopup(popup_614b76936af9faaf1419165bcb7fc771)
+        ;
+
+        
+    
+    
+            circle_marker_973c50cc060ec8aa1e506394b0e2f1a3.bindTooltip(
+                `<div>
+                     East Side — AI: 73
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ba5fa085d54a88af0ea8c6024fdae97 = L.circleMarker(
+                [43.035, -89.35],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_da8042a129fa30d0b3c7161afe078e16 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e886f1edfa020a2f84567114c4857fd8 = $(`<div id="html_e886f1edfa020a2f84567114c4857fd8" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>South Madison</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#ef4444'><b>50/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>44</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>58</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>62</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>37</td></tr><tr><td>Median Income</td><td style='text-align:right'>$32,500</td></tr><tr><td>% POC</td><td style='text-align:right'>65%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$165,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>42/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#64748b'><b>+7</b></td></tr></table></div></div>`)[0];
+                popup_da8042a129fa30d0b3c7161afe078e16.setContent(html_e886f1edfa020a2f84567114c4857fd8);
+            
+        
+
+        circle_marker_9ba5fa085d54a88af0ea8c6024fdae97.bindPopup(popup_da8042a129fa30d0b3c7161afe078e16)
+        ;
+
+        
+    
+    
+            circle_marker_9ba5fa085d54a88af0ea8c6024fdae97.bindTooltip(
+                `<div>
+                     South Madison — AI: 50
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ddc32adf0f55c5c890aedd74aa5e6b3 = L.circleMarker(
+                [43.075, -89.435],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_02025434c0c6dc2d6d968ee4b1389a14 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea1673cd00358d7885e8a63d85b83185 = $(`<div id="html_ea1673cd00358d7885e8a63d85b83185" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>West Side / Hilldale</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#16a34a'><b>84/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>88</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>72</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>85</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>73</td></tr><tr><td>Median Income</td><td style='text-align:right'>$89,500</td></tr><tr><td>% POC</td><td style='text-align:right'>18%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$485,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>18/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#ef4444'><b>+15</b></td></tr></table></div></div>`)[0];
+                popup_02025434c0c6dc2d6d968ee4b1389a14.setContent(html_ea1673cd00358d7885e8a63d85b83185);
+            
+        
+
+        circle_marker_0ddc32adf0f55c5c890aedd74aa5e6b3.bindPopup(popup_02025434c0c6dc2d6d968ee4b1389a14)
+        ;
+
+        
+    
+    
+            circle_marker_0ddc32adf0f55c5c890aedd74aa5e6b3.bindTooltip(
+                `<div>
+                     West Side — AI: 84
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebaaeb433ed9c29c157a7fd9be1c361d = L.circleMarker(
+                [43.06, -89.405],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_46e80df4e7a52e95127a20de405244b9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c99393f712a1bcaac712173390c93164 = $(`<div id="html_c99393f712a1bcaac712173390c93164" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>Near West / Vilas</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#16a34a'><b>76/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>74</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>80</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>76</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>55</td></tr><tr><td>Median Income</td><td style='text-align:right'>$57,200</td></tr><tr><td>% POC</td><td style='text-align:right'>28%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$310,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>30/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#ef4444'><b>+19</b></td></tr></table></div></div>`)[0];
+                popup_46e80df4e7a52e95127a20de405244b9.setContent(html_c99393f712a1bcaac712173390c93164);
+            
+        
+
+        circle_marker_ebaaeb433ed9c29c157a7fd9be1c361d.bindPopup(popup_46e80df4e7a52e95127a20de405244b9)
+        ;
+
+        
+    
+    
+            circle_marker_ebaaeb433ed9c29c157a7fd9be1c361d.bindTooltip(
+                `<div>
+                     Near West — AI: 76
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de71989b1d61984fbbf549b4645e5791 = L.circleMarker(
+                [43.08, -89.37],
+                {"bubblingMouseEvents": true, "color": "#65a30d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#65a30d", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_7a4cc51afcdc6711215512971e6edf7d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_aa867b00e0e1206dbc97648c7821189f = $(`<div id="html_aa867b00e0e1206dbc97648c7821189f" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>Willy St / Atwood</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#65a30d'><b>69/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>67</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>76</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>69</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>48</td></tr><tr><td>Median Income</td><td style='text-align:right'>$48,900</td></tr><tr><td>% POC</td><td style='text-align:right'>30%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$265,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>35/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#ef4444'><b>+20</b></td></tr></table></div></div>`)[0];
+                popup_7a4cc51afcdc6711215512971e6edf7d.setContent(html_aa867b00e0e1206dbc97648c7821189f);
+            
+        
+
+        circle_marker_de71989b1d61984fbbf549b4645e5791.bindPopup(popup_7a4cc51afcdc6711215512971e6edf7d)
+        ;
+
+        
+    
+    
+            circle_marker_de71989b1d61984fbbf549b4645e5791.bindTooltip(
+                `<div>
+                     Willy St — AI: 69
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23c7199a11feeb810d334c812adafcea = L.circleMarker(
+                [43.04, -89.42],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+        
+    
+        var popup_dc939601cebf1aead0560a3e39dbffaa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8cf26e792b4dff964e87823e5935362f = $(`<div id="html_8cf26e792b4dff964e87823e5935362f" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif; width:260px; padding:4px'><h4 style='margin:0 0 6px; color:#1e293b'>Meadowood / Allied</h4><hr style='margin:4px 0; border-color:#e2e8f0'><table style='width:100%; font-size:12px'><tr><td><b>AI Composite</b></td><td style='text-align:right; color:#ef4444'><b>47/100</b></td></tr><tr><td>AI Safety</td><td style='text-align:right'>41</td></tr><tr><td>AI Walkability</td><td style='text-align:right'>55</td></tr><tr><td>AI Greenery</td><td style='text-align:right'>58</td></tr><tr><td>Actual Safety</td><td style='text-align:right'>34</td></tr><tr><td>Median Income</td><td style='text-align:right'>$35,100</td></tr><tr><td>% POC</td><td style='text-align:right'>62%</td></tr><tr><td>Home Value</td><td style='text-align:right'>$155,000</td></tr><tr><td>Crime Rate</td><td style='text-align:right'>44/1k</td></tr><tr><td><b>Perception Gap</b></td><td style='text-align:right; color:#64748b'><b>+7</b></td></tr></table></div></div>`)[0];
+                popup_dc939601cebf1aead0560a3e39dbffaa.setContent(html_8cf26e792b4dff964e87823e5935362f);
+            
+        
+
+        circle_marker_23c7199a11feeb810d334c812adafcea.bindPopup(popup_dc939601cebf1aead0560a3e39dbffaa)
+        ;
+
+        
+    
+    
+            circle_marker_23c7199a11feeb810d334c812adafcea.bindTooltip(
+                `<div>
+                     Meadowood — AI: 47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_db72c6378ca7233e2e459d0a896d3644_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_7f5e656737cc4861bcc19fb86612629b,
+                },
+                overlays :  {
+                    "AI Composite Score" : choropleth_c71a9135aeab5cdd40fe803ced438ac3,
+                },
+            };
+            let layer_control_db72c6378ca7233e2e459d0a896d3644 = L.control.layers(
+                layer_control_db72c6378ca7233e2e459d0a896d3644_layers.base_layers,
+                layer_control_db72c6378ca7233e2e459d0a896d3644_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_f16d27b6f375c4b2dd9f0a8626a1f76b);
+
+        
+</script>
+</html>
