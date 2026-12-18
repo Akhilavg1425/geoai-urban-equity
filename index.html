@@ -417,7 +417,7 @@ html, body { width:100%; height:100%; font-family:'Inter',-apple-system,sans-ser
 <!-- FOOTER -->
 <footer id="ftr">
   <span>GeoAI Urban Equity Analyzer · Geography 573 · UW–Madison · Akhila Vattaluri Gangireddigari &amp; Aradhya Gupta</span>
-  <span>Simulated CV scores for demonstration · Basemap © OpenStreetMap contributors © CARTO · <a href="https://github.com/Akhilavg1425/geoai-urban-equity" style="color:inherit">Source</a></span>
+  <span>Simulated CV scores for demonstration · Basemap © OpenStreetMap contributors © Esri, HERE, Garmin · <a href="https://github.com/Akhilavg1425/geoai-urban-equity" style="color:inherit">Source</a></span>
 </footer>
 
 <!-- LEAFLET JS -->
@@ -548,8 +548,8 @@ function initMap() {
   });
 
   // CartoDB Positron — clean OSM basemap, perfect for data overlay
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; Esri, HERE, Garmin',
     subdomains: 'abcd',
     maxZoom: 20
   }).addTo(map);
